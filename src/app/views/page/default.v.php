@@ -2,15 +2,90 @@
 	<div class="inner">
 		<header>
 			<p class="secondary-text pretext">
-				<small>Pod záštitou města Roztoky a Středočeského kraje pořádá spolek RR a Středočeské muzeum</small>
+				<small>Pod záštitou města Roztoky pořádá spolek RR</small>
 			</p>
 
 			<p class="primary-text">
-				17. ročník festivalu
+				koncert legendární liberecké kapely
 			</p>
 
 			<div class="title-image">
 				<h1 class="invisible"><?= $this->getFullPageTitle() ?></h1>
+				<img src="img/tela-logo.png" />
+			</div>
+
+			<div class="promo-video">
+				<div class="video-container">
+					<iframe
+						width="240"
+						height="426"
+						src="https://www.youtube.com/embed/dBOuv4TWB3E"
+						title="Těla v Roztokách - Hej Báro"
+						frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						referrerpolicy="strict-origin-when-cross-origin"
+						allowfullscreen
+					></iframe>
+				</div>
+				<div class="video-container">
+					<iframe
+						width="240"
+						height="426"
+						src="https://www.youtube.com/embed/ObAP-0LLKFY"
+						title="Těla v Roztokách - Kamarádi"
+						frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						referrerpolicy="strict-origin-when-cross-origin"
+						allowfullscreen
+					></iframe>
+				</div>
+				<div class="video-container">
+					<iframe
+						width="240"
+						height="426"
+						src="https://www.youtube.com/embed/HGKRBgfcAaI"
+						title="Těla v Roztokách - Pozvánka"
+						frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						referrerpolicy="strict-origin-when-cross-origin"
+						allowfullscreen
+					></iframe>
+				</div>
+			</div>
+
+			<div class="announce">
+				28.11.2026
+			</div>
+
+			<div class="primary-text">
+				v kongresovém sálu hotelu Academic
+			</div>
+
+			<p class="secondary-text">
+				vstupenky v předprodeji v síti GoOut
+				<a class="tickets-button" target="_blank" href="https://goout.net/cs/listky/tela/ligob/">
+					Koupit vstupenky
+				</a>
+
+			</p>
+
+			<div class="sponsor">
+				<a href="https://www.kudyznudy.cz/?utm_source=kzn&amp;utm_medium=partneri_kzn&amp;utm_campaign=banner" target="_blank">
+					<img src="https://festivalzamecek.cz/uploaded_images/sponsor/kudy.png" class="" alt="" width="154" height="27">
+				</a>
+			</div>
+
+			<br>
+
+			<p class="primary-text">
+				V roce 2027 samozřejmě proběhne také oblíbený
+			</p>
+
+			<p class="secondary-text">
+				FESTIVAL
+			</p>
+
+			<div class="title-image">
 				<img src="img/title.png" />
 			</div>
 

@@ -157,6 +157,12 @@
 
 	/* PROMO */
 
+	.promo-video {
+		margin-top: 1rem;
+		padding-bottom: 1rem;
+		gap: 0.5rem;
+	}
+
 	.video-container {
 		width: auto !important;
 		min-width: initial !important;

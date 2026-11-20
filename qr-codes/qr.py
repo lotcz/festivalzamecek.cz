@@ -19,7 +19,9 @@ def create_zamecek2025_transfer(message, amount, file_name):
 	recipient = "FESTIVAL ZAMECEK"
 	create_qr_transfer(account, message, amount, recipient, True, "20250517", 0, file_name)
 	
-create_zamecek2025_transfer("Pametni placka", "50.00", "placka-50.svg")
-create_zamecek2025_transfer("Pametni placky 2x", "100.00", "placka-100.svg")
-create_zamecek2025_transfer("Kelimek", "150.00", "kelimek-150.svg")
-create_zamecek2025_transfer("Kelimek + placka", "200.00", "kelimek-placka-200.svg")
+# create_zamecek2025_transfer("Pametni placka", "50.00", "placka-50.svg")
+# create_zamecek2025_transfer("Pametni placky 2x", "100.00", "placka-100.svg")
+# create_zamecek2025_transfer("Kelimek", "150.00", "kelimek-150.svg")
+# create_zamecek2025_transfer("Kelimek + placka", "200.00", "kelimek-placka-200.svg")
+
+create_qr_svg("https://goout.net/cs/tela/szqhhny/", 1, "goout.svg")
