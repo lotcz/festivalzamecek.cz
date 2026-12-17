@@ -93,6 +93,18 @@ h2, h4 {
 		var(--text-shadow-offset) var(--text-shadow-offset-negative) var(--text-blur) var(--h2-shadow-color);
 }
 
+.link {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+}
+
+.link .icon {
+	width: 25px;
+	height: 25px;
+}
+
 header .pretext {
 	font-size: 100%;
 	line-height: 100%;

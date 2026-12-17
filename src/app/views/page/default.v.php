@@ -28,14 +28,12 @@
 			<?php
 				$this->z->gallery->renderRandomImages(4, 'gallery-thumb');
 			?>
-			<div class="gallery-link">
-				<a href="<?=$this->url('galerie')?>">
-					<div>Celá galerie</div>
-					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-						<path stroke="currentColor" stroke-width="2" fill="transparent" d="M4 12h16m-6-6 6 6-6 6"></path>
-					</svg>
-				</a>
-			</div>
+			<a href="<?=$this->url('galerie')?>" class="link">
+				<div>Celá galerie</div>
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path stroke="currentColor" stroke-width="2" fill="transparent" d="M4 12h16m-6-6 6 6-6 6"></path>
+				</svg>
+			</a>
 		</section>
 
 		<h2 class="section-header">Program</h2>
@@ -276,7 +274,7 @@
 			</p>
 			<p>
 				Na fotky z minulých ročníků se můžete podívat v naší
-				<a href="http://galerie.festivalzamecek.cz">fotogalerii</a>.
+				<a href="<?=$this->url('galerie')?>">fotogalerii</a>.
 			</p>
 			<p>
 				Pod záštitou města Roztoky a Středočeského kraje pořádá RR z.s. a Středočeské muzeum v Roztokách u Prahy.

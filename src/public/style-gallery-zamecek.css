@@ -34,26 +34,92 @@
 	transform: scale(1.1);
 }
 
-.section-gallery-digest .gallery-link a {
-	display: flex;
-	gap: 10px;
-	align-items: center;
-	justify-content: center;
-}
-
-.section-gallery-digest .gallery-link a .icon {
-	width: 25px;
-	height: 25px;
-}
-
 @media (max-width: 600px) {
 	.section-gallery-digest {
 		padding: 20px 20px 7px 20px;
 	}
 }
 
+/* GALLERIES LIST */
+
+.section-galleries-list {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+.section-galleries-list .gallery-digest .gallery-images {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+}
+
+.section-galleries-list .gallery-digest {
+	border: 3px solid var(--text-color);
+	border-radius: 20px;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.section-galleries-list .gallery-digest:hover {
+	background-color: var(--a-color);
+	border: 3px solid var(--a-hover-color);
+}
+
+.section-galleries-list .gallery-digest h3 {
+	margin: 0;
+	text-align: center;
+}
+
+.section-galleries-list .gallery-digest:hover h3 {
+	color: var(--a-hover-color);
+}
+
+.section-galleries-list .gallery-digest .gallery-image {
+	display: flex;
+	justify-content: center;
+}
+
+.section-galleries-list .gallery-digest .gallery-images img {
+	border-radius: 10px;
+	transition: transform 0.25s;
+	max-width: 100%;
+	aspect-ratio: 1/1;
+	height: auto;
+}
+
+.section-galleries-list .gallery-digest:hover .gallery-image img {
+	transform: scale(1.05);
+}
+
+/* GALLERY DETAIL */
+
+.section-gallery-detail .gallery-thumbnails {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+}
+
+.section-gallery-detail .gallery-thumbnails .gallery-thumbnail img {
+	border-radius: 10px;
+	transition: transform 0.25s;
+	aspect-ratio: 1/1;
+	max-width: 100%;
+	height: auto;
+}
+
+.section-gallery-detail .gallery-thumbnails .gallery-thumbnail:hover img {
+	transform: scale(1.1);
+}
+
 @media (max-width: 600px) {
-	.section-gallery-digest {
-		padding: 20px 20px 7px 20px;
+	.section-gallery-detail .gallery-thumbnails {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+@media (max-width: 380px) {
+	.section-gallery-detail .gallery-thumbnails {
+		grid-template-columns: repeat(3, 1fr);
 	}
 }
