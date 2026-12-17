@@ -22,6 +22,7 @@ services:
       - c:\develop\z\zEngine\:/var/www/zEngine
       - ./docker/log/apache/:/var/log/apache/
       - ./docker/log/php/:/var/log/php/
+      - ./docker/php/custom-php.ini:/usr/local/etc/php/conf.d/custom-php.ini
     extra_hosts:
       - "festivalzamecek.loc:host-gateway"
 

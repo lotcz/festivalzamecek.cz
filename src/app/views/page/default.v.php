@@ -24,6 +24,20 @@
 
 		</header>
 
+		<section class="section-gallery-digest">
+			<?php
+				$this->z->gallery->renderRandomImages(4, 'gallery-thumb');
+			?>
+			<div class="gallery-link">
+				<a href="<?=$this->url('galerie')?>">
+					<div>Celá galerie</div>
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+						<path stroke="currentColor" stroke-width="2" fill="transparent" d="M4 12h16m-6-6 6 6-6 6"></path>
+					</svg>
+				</a>
+			</div>
+		</section>
+
 		<h2 class="section-header">Program</h2>
 
 		<section id="program">

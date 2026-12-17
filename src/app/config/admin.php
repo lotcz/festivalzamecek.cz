@@ -10,6 +10,7 @@
 			['admin/festival-stages', 'Scény'],
 			['admin/festival-artists', 'Vystupující'],
 			['admin/festival-sponsors', 'Sponzoři'],
+			['admin/galleries', 'Galerie'],
 		],
 
 	];

@@ -1,4 +1,4 @@
-FROM php:8.2-fpm-alpine
+FROM php:8.5-fpm-alpine
 
 RUN apk add --no-cache mysql-client libzip libpng libjpeg-turbo libwebp freetype icu icu-data-full
 
@@ -10,4 +10,5 @@ RUN apk add --no-cache --virtual build-essentials \
     docker-php-ext-install mysqli && \
     docker-php-ext-install pdo_mysql && \
     docker-php-ext-install zip && \
+    docker-php-ext-install exif && \
     apk del build-essentials && rm -rf /usr/src/php*
