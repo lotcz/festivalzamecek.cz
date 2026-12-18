@@ -25,11 +25,14 @@
 		</header>
 
 		<section class="section-gallery-digest">
+			<h3>
+				Výběr ze vzpomínek:
+			</h3>
 			<?php
 				$this->z->gallery->renderRandomImages(4, 'gallery-thumb');
 			?>
 			<a href="<?=$this->url('galerie')?>" class="link">
-				<div>Celá galerie</div>
+				<div>Celá fotogalerie</div>
 				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
 					<path stroke="currentColor" stroke-width="2" fill="transparent" d="M4 12h16m-6-6 6 6-6 6"></path>
 				</svg>

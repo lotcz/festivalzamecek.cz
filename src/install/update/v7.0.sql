@@ -1,13 +1,13 @@
+DROP TABLE IF EXISTS `image`;
 DROP TABLE IF EXISTS `gallery`;
 
 CREATE TABLE `gallery`
 (
 	`gallery_id`   INT UNSIGNED NOT NULL AUTO_INCREMENT,
 	`gallery_name` VARCHAR(255),
+	`gallery_total_images` INT NOT NULL DEFAULT 0,
 	PRIMARY KEY (`gallery_id`)
 ) ENGINE = InnoDB;
-
-DROP TABLE IF EXISTS `image`;
 
 CREATE TABLE IF NOT EXISTS `image`
 (
