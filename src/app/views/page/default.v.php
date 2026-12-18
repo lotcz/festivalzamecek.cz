@@ -29,7 +29,7 @@
 				Výběr ze vzpomínek:
 			</h3>
 			<?php
-				$this->z->gallery->renderRandomImages(4, 'gallery-thumb');
+				$this->z->gallery->renderRandomImages(4, 'gallery-thumb', 'gallery-full', true, true);
 			?>
 			<a href="<?=$this->url('galerie')?>" class="link">
 				<div>Celá fotogalerie</div>
@@ -69,8 +69,7 @@
 
 							?>
 							<li>
-								<div class="program-item"
-									 id="<?= z::slugify($artist->val('festival_artist_name')) ?>-program">
+								<div class="program-item" id="<?= z::slugify($artist->val('festival_artist_name')) ?>-program">
 									<div class="program-time"><?= $artist->val('festival_artist_program_time') ?></div>
 									<div class="program-name">
 										<div class="band-name">

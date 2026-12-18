@@ -14,8 +14,9 @@
 			'mini' => ['width' => 75, 'height' => 50 ],
 			'thumb' => ['width' => 150, 'height' => 100, 'mode' => 'crop'],
 			'gallery-thumb' => ['width' => 200, 'height' => 200, 'mode' => 'crop'],
+			'gallery-full' => ['width' => 1920, 'height' => 1080],
 			'sponsor' => ['width' => 200, 'height' => 150, 'mode' => 'fit'],
-			'view' => ['width' => 1200, 'height' => 800 ]
+			'view' => ['width' => 1200, 'height' => 800]
 		],
 
 		// absolute path to disk where all images are stored, include trailing slash
@@ -27,4 +28,6 @@
 		'no_image' => 'no-image.jpg',
 
 		'image_not_found' => 'image-not-found.jpg',
+
+		'max_upload_size' => 45 * 1024 * 1024 /* 40MB*/
 	];

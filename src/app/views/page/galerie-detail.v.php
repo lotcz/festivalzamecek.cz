@@ -28,7 +28,7 @@
 
 		<section class="section-gallery-detail">
 			<?php
-				$this->z->gallery->renderImages($images, 'gallery-thumb');
+				$this->z->gallery->renderImages($images, 'gallery-thumb', 'gallery-full', true, false);
 			?>
 		</section>
 
