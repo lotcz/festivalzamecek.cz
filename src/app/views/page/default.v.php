@@ -1,29 +1,7 @@
 <div id="wrapper">
+	<h1 class="invisible"><?= $this->getFullPageTitle() ?></h1>
+
 	<div class="inner">
-		<header>
-			<p class="secondary-text pretext">
-				<small>Pod záštitou města Roztoky a Středočeského kraje pořádá spolek RR a Středočeské muzeum</small>
-			</p>
-
-			<p class="primary-text">
-				17. ročník festivalu
-			</p>
-
-			<div class="title-image">
-				<h1 class="invisible"><?= $this->getFullPageTitle() ?></h1>
-				<img src="img/title.png" />
-			</div>
-
-			<div class="announce">
-				15.5.2027
-			</div>
-
-			<div class="primary-text">
-				ve Středočeském muzeu v Roztokách u Prahy
-			</div>
-
-		</header>
-
 		<section class="section-gallery-digest">
 			<h3>
 				Výběr ze vzpomínek:
@@ -289,12 +267,12 @@
 				<?php
 				foreach ($sponsors as $sponsor) {
 					?>
-						<div class="sponsor">
+						<div class="sponsor no-text-select" draggable="false">
 							<?php
 							$link = $sponsor->val('festival_sponsor_link');
 							if (!empty($link)) {
 								?>
-									<a href="<?=$link?>" target="_blank">
+									<a href="<?=$link?>" target="_blank" draggable="false">
 										<?php $this->z->images->renderImage($sponsor->val('festival_sponsor_image'), 'sponsor'); ?>
 									</a>
 								<?php
@@ -314,6 +292,3 @@
 		</section>
 	</div>
 </div>
-
-<footer></footer>
-<div class="bottom-overlay"></div>

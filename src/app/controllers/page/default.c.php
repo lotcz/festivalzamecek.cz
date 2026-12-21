@@ -1,5 +1,7 @@
 <?php
 
+	$this->setMainView('big-header');
+
     $this->setData('sponsors', $this->z->festival->loadActiveSponsors());
 	$this->setData('stages', $this->z->festival->loadActiveStages());
 

@@ -1,126 +1,145 @@
-// PARALLAX
-const PARALLAX = {
-	element: null
-};
+class FestivalZamecek {
 
-function parallaxUpdate() {
-	if (PARALLAX.element === null) {
-		PARALLAX.element = document.querySelector('.bottom-overlay');
-		// Parallax wrapper not found!
-		if (PARALLAX.element === null) {
-			console.warn('Parallax has no element');
-			return;
+	bottomElement;
+
+	headerSpacerElement;
+
+	headerElement;
+
+	headerFullHeight = 450;
+
+	headerCollapsedHeight = 55;
+
+	headerImageElement;
+
+	imageFullHeight = 450;
+
+	imageCollapsedHeight = 45;
+
+	headerTopElement;
+
+	headerTopFullHeight = 200;
+
+	headerTopCollapsedHeight = 0;
+
+	headerMiddleElement;
+
+	headerBottomElement;
+
+	headerBottomFullHeight = 200;
+
+	headerBottomCollapsedHeight = 0;
+
+	linkElement= null;
+
+	linkWrapped = false;
+
+	parallaxAnimationActive = false;
+
+	headerAnimationActive = false;
+
+	init() {
+		this.bottomElement = document.querySelector('.bottom-overlay');
+		this.parallaxAnimationActive = this.bottomElement !== null;
+
+		this.headerSpacerElement = document.getElementById('header_spacer');
+		this.headerElement = document.getElementById('big_header');
+		this.headerAnimationActive = this.headerSpacerElement !== null && this.headerElement !== null;
+
+		if (this.headerAnimationActive) {
+			this.headerMiddleElement = document.getElementById('header_middle');
+			this.headerFullHeight = this.headerElement.offsetHeight;
+			this.headerImageElement = document.getElementById('header_image');
+			this.imageFullHeight = this.headerImageElement.offsetHeight;
+			this.headerTopElement = document.getElementById('header_top');
+			this.headerTopFullHeight = this.headerTopElement.offsetHeight;
+			this.headerBottomElement = document.getElementById('header_bottom');
+			this.headerBottomFullHeight = this.headerBottomElement.offsetHeight;
+
+			if (this.imageFullHeight === 0) {
+				// call init again when image is loaded
+				this.headerImageElement.addEventListener('load', () => this.init());
+				this.headerAnimationActive = false;
+			} else {
+				this.headerSpacerElement.style.height = `${this.headerFullHeight}px`;
+				this.headerElement.style.position = 'fixed';
+			}
+		}
+
+		if (this.parallaxAnimationActive || this.headerAnimationActive) {
+			document.addEventListener('scroll', () => this.update());
+			document.addEventListener('resize', () => this.update());
+			this.update();
 		}
 	}
 
-	const scrollTop = window.scrollY;
-	const viewHeight = window.innerHeight;
-	const contentHeight = document.body.offsetHeight;
-
-	const height = (658 / 1920) *  window.innerWidth;
-
-	PARALLAX.element.style.height = `${height}px`;
-
-	const scrollMax = contentHeight - viewHeight;
-	const scrollProgress = scrollMax > 0 ? scrollTop / scrollMax : 0;
-
-
-	PARALLAX.element.style.bottom = `-${(1 - scrollProgress) * height}px`;
-}
-
-document.addEventListener('DOMContentLoaded', function(event) {
-	parallaxUpdate();
-});
-
-document.addEventListener('scroll', function(event) {
-	parallaxUpdate();
-});
-
-document.addEventListener('resize', function(event) {
-	parallaxUpdate();
-});
-
-// IMAGES
-
-// left: 37, up: 38, right: 39, down: 40,
-// spacebar: 32, pageup: 33, pagedown: 34, end: 35, home: 36
-var keys = {37: 1, 38: 1, 39: 1, 40: 1};
-
-function preventDefault(e) {
-	e.preventDefault();
-}
-
-function preventDefaultForScrollKeys(e) {
-	if (keys[e.keyCode]) {
-		preventDefault(e);
-		return false;
+	updateParallax(scrollTop) {
+		const viewHeight = window.innerHeight;
+		const contentHeight = document.body.offsetHeight;
+		const height = (658 / 1920) *  window.innerWidth;
+		this.bottomElement.style.height = `${height}px`;
+		const scrollMax = contentHeight - viewHeight;
+		const scrollProgress = scrollMax > 0 ? scrollTop / scrollMax : 0;
+		this.bottomElement.style.bottom = `-${(1 - scrollProgress) * height}px`;
 	}
-}
 
-// modern Chrome requires { passive: false } when adding event
-var supportsPassive = false;
-try {
-	window.addEventListener(
-		'test',
-		null,
-		Object.defineProperty({}, 'passive', {
-			get: function() {
-				supportsPassive = true;
-			},
-		}),
-	);
-} catch (e) {}
-
-var wheelOpt = supportsPassive ? {passive: false} : false;
-var wheelEvent = 'onwheel' in document.createElement('div') ? 'wheel' : 'mousewheel';
-
-function disableScroll() {
-	window.addEventListener('DOMMouseScroll', preventDefault, false); // older FF
-	window.addEventListener(wheelEvent, preventDefault, wheelOpt); // modern desktop
-	window.addEventListener('touchmove', preventDefault, wheelOpt); // mobile
-	window.addEventListener('keydown', preventDefaultForScrollKeys, false);
-}
-
-function enableScroll() {
-	window.removeEventListener('DOMMouseScroll', preventDefault, false);
-	window.removeEventListener(wheelEvent, preventDefault, wheelOpt);
-	window.removeEventListener('touchmove', preventDefault, wheelOpt);
-	window.removeEventListener('keydown', preventDefaultForScrollKeys, false);
-}
-
-function createElement(parent, tag, cssClass) {
-	var el = document.createElement(tag);
-	el.className = cssClass;
-	parent.appendChild(el);
-	return el;
-}
-
-var imageView = null;
-
-function closeImage() {
-	imageView.parentNode.removeChild(imageView);
-	imageView = null;
-	enableScroll();
-};
-
-function showImage(preview) {
-	imageView = createElement(document.body, 'div', 'image-view');
-	const src = preview.dataset.src;
-	imageView.style.backgroundImage = `url('${src}')`;
-	imageView.addEventListener('click', closeImage);
-	disableScroll();
-}
-
-window.addEventListener('keydown', () => {
-	if (imageView) closeImage();
-});
-
-document.addEventListener('DOMContentLoaded', function(event) {
-	var previews = document.getElementsByClassName('image-preview');
-	for (var i = 0, max = previews.length; i < max; i++) {
-		let preview = previews[i];
-		preview.addEventListener('click', function() {
-			showImage(preview);
-		});
+	lerp(start, end, progress) {
+		return start + ((end - start) * progress);
 	}
-});
+
+	wrapImage() {
+		this.linkElement = z.createElement(this.headerMiddleElement, "a");
+		this.linkElement.setAttribute("href", "/");
+		this.linkElement.appendChild(this.headerImageElement);
+		this.linkWrapped = true;
+	}
+
+	unwrapImage() {
+		this.headerMiddleElement.appendChild(this.headerImageElement);
+		z.destroyElement(this.linkElement);
+		this.linkWrapped = false;
+	}
+
+	updateLinkWrap(wrapped) {
+		if (wrapped && !this.linkWrapped) {
+			this.wrapImage();
+		} else if (this.linkWrapped && !wrapped) {
+			this.unwrapImage();
+		}
+	}
+
+	updateHeader(scrollTop) {
+		const progress = Math.min(1, scrollTop / this.headerFullHeight);
+		const opacity = this.lerp(1, 0, progress);
+		const bgOpacity = progress > 0.5 ? this.lerp(0, 1, 2 * (progress - 0.5)) : 0;
+		const height = this.lerp(this.headerFullHeight, this.headerCollapsedHeight, progress);
+		this.headerElement.style.height = `${height}px`;
+		this.headerElement.style.backgroundColor = `rgba(225, 166, 170, ${bgOpacity})`;
+		const imageHeight = this.lerp(this.imageFullHeight, this.imageCollapsedHeight, progress);
+		this.headerImageElement.style.height = `${imageHeight}px`;
+		//this.headerImageElement.style.left = `${(1-progress)*50}%`;
+		//this.headerImageElement.style.transform = `translateX(-${(1-progress)*50}%)`;
+		const topHeight = this.lerp(this.headerTopFullHeight, this.headerTopCollapsedHeight, progress);
+		this.headerTopElement.style.height = `${topHeight}px`;
+		this.headerTopElement.style.opacity = opacity;
+		const bottomHeight = this.lerp(this.headerBottomFullHeight, this.headerBottomCollapsedHeight, progress);
+		this.headerBottomElement.style.height = `${bottomHeight}px`;
+		this.headerBottomElement.style.opacity = opacity;
+		this.updateLinkWrap(progress >= 1);
+	}
+
+	update() {
+		const scrollTop = window.scrollY;
+		if (this.parallaxAnimationActive) this.updateParallax(scrollTop);
+		if (this.headerAnimationActive) this.updateHeader(scrollTop);
+	}
+
+}
+
+document.addEventListener(
+	'DOMContentLoaded',
+	() => {
+		const zamecek = new FestivalZamecek();
+		zamecek.init();
+	}
+);

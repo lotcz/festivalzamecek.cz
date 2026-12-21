@@ -18,19 +18,15 @@
 	}
 
 	header .pretext {
-		padding-top: 1rem;
 		font-size: 80%;
 	}
 
 	header .announce {
-		margin-top: 1rem;
-		margin-bottom: 1rem;
 		font-size: 120%;
 	}
 
 	header .announce-location {
 		font-size: 100%;
-		margin-bottom: 2rem;
 	}
 
 	h1 {
@@ -168,7 +164,6 @@
 		padding-bottom: 2rem;
 	}
 
-
 }
 
 @media (max-width: 600px) or (max-height: 600px) {
@@ -197,5 +192,16 @@
 		width: auto;
 		height: auto;
 	}
+	#bottom {
+		font-size: 80%;
+	}
 
+}
+
+/* landscape mobile */
+
+@media (max-height: 434px) {
+	#big_header {
+		height: 100vh;
+	}
 }
